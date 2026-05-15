@@ -10,7 +10,7 @@ app.use('/api', createProxyMiddleware({
   pathRewrite: { '^/api': '' },
   on: {
     proxyReq: (proxyReq) => {
-      proxyReq.setHeader('Authorization', `Bearer ${process.env.NETTY_API_KEY}`);
+      proxyReq.setHeader('x-netty-api-key', process.env.NETTY_API_KEY);
     }
   }
 }));
